@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pixel Room — 유튜브를 픽셀로</title>
+  <link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+</head>
+<body>
+  <main id="room">
+    <canvas id="screen" aria-label="픽셀화 영상"></canvas>
+    <video id="video" playsinline loop preload="auto" aria-hidden="true"></video>
+    <header>
+      <a href="/" class="brand" aria-label="Pixel Room 처음으로"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Pixel Room</a>
+      <p id="title" class="track-title"></p>
+      <button id="change" type="button">링크 변경</button>
+    </header>
+    <section id="intro">
+      <div class="pixel-symbol" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <h1>유튜브를 픽셀로.</h1>
+      <form id="load-form"><label class="sr-only" for="url">유튜브 링크</label><input id="url" type="url" required autocomplete="off" spellcheck="false" value="https://youtu.be/2V4opepMFko" placeholder="유튜브 링크를 붙여넣으세요"><button id="load" type="submit"><span>영상 열기</span><span class="spinner" aria-hidden="true"></span></button></form>
+      <p id="status" role="status" aria-live="polite">픽셀로 보고 싶은 영상을 붙여넣어 보세요.</p>
+    </section>
+    <section id="controls" hidden aria-label="재생 설정">
+      <div class="timeline"><span id="time">0:00</span><input id="seek" type="range" aria-label="재생 위치" min="0" max="100" step="0.1" value="0"><span id="duration">0:00</span></div>
+      <div class="control-row">
+        <button id="play" class="icon-button" type="button" aria-label="재생" title="재생" data-active="false">
+          <svg class="icon-default" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5 19 12 8 18.5Z" fill="currentColor" stroke="none"/></svg>
+          <svg class="icon-active" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M16 5v14" stroke-width="3.5"/></svg>
+        </button>
+        <div class="pixel-label"><label for="pixels">픽셀 크기</label><div class="pixel-stepper">
+          <button id="pixel-less" class="icon-button" type="button" aria-label="픽셀 크기 줄이기" title="픽셀 크기 줄이기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12"/></svg></button>
+          <div class="pixel-number"><input id="pixels" type="number" min="2" max="48" step="1" value="12" inputmode="numeric"><span aria-hidden="true">px</span></div>
+          <button id="pixel-more" class="icon-button" type="button" aria-label="픽셀 크기 늘리기" title="픽셀 크기 늘리기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h12M12 6v12"/></svg></button>
+        </div></div>
+        <div class="view-controls">
+        <button id="original" class="pixel-toggle" type="button" role="switch" aria-checked="true" aria-label="픽셀 효과" title="픽셀 효과"><span>픽셀</span><span class="toggle-track" aria-hidden="true"></span></button>
+        <button id="mute" class="icon-button" type="button" aria-label="음소거" title="음소거" data-active="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4Z"/><g class="icon-default"><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></g><g class="icon-active"><path d="m16 9 5 6m0-6-5 6"/></g></svg>
+        </button>
+        <button id="fullscreen" class="icon-button" type="button" aria-label="전체 화면" title="전체 화면" data-active="false">
+          <svg class="icon-default" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+          <svg class="icon-active" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h5V4m6 0v5h5M9 20v-5H4m16 0h-5v5"/></svg>
+        </button>
+        </div>
+      </div>
+    </section>
+    <p id="playback-status" role="status" aria-live="polite"></p>
+  </main>
+</body>
+</html>
